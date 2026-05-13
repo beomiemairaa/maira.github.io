@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Me - Portfolio</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500;1,700&display=swap" rel="stylesheet">
+
+    <style>
+        /* ================= BASE ================= */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-image: url("back.jpg");
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ================= SOCIAL MEDIA ================= */
+        .social-container {
+            position: absolute;
+            top: 25px;
+            right: 30px;
+            display: flex;
+            gap: 20px;
+            z-index: 2000;
+        }
+
+        .social-container a {
+            color: white;
+            font-size: 22px;
+            text-decoration: none;
+            transition: 0.3s;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+        }
+
+        .social-container a:hover {
+            color: #d8a7b1;
+            transform: translateY(-3px);
+        }
+
+        /* ================= NAVBAR ================= */
+        .navbar {
+            width: 70%;
+            margin: 30px auto;
+            padding: 18px 25px;
+            border-radius: 30px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(15px);
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            position: sticky;
+            top: 20px;
+            z-index: 1000;
+        }
+
+        .navbar a {
+            text-decoration: none;
+            color: #7c5c61;
+            margin: 0 20px;
+            font-size: 18px;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .navbar a:hover { color: #d8a7b1; }
+
+        /* ================= CONTACT SECTION ================= */
+        .contact-section {
+            flex: 1;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 50px 20px;
+        }
+
+        .contact-bubble {
+            width: 100%;
+            max-width: 700px;
+            background: rgba(255, 255, 255, 0.18);
+            backdrop-filter: blur(18px);
+            border-radius: 40px;
+            padding: 50px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            text-align: center;
+        }
+
+        .contact-bubble h2 {
+            font-size: 55px;
+            margin-bottom: 35px;
+            color: white;
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 700;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        .contact-bubble input,
+        .contact-bubble textarea {
+            width: 100%;
+            padding: 18px 22px;
+            margin-bottom: 20px;
+            border: none;
+            border-radius: 22px;
+            background: rgba(255, 255, 255, 0.9);
+            outline: none;
+            font-size: 16px;
+            color: #5f4b4f;
+            transition: 0.3s;
+        }
+
+        .contact-bubble input:focus,
+        .contact-bubble textarea:focus {
+            background: #ffffff;
+            box-shadow: 0 0 15px rgba(216, 167, 177, 0.4);
+        }
+
+        .contact-bubble textarea { resize: none; }
+
+        .contact-bubble button {
+            padding: 15px 50px;
+            border: none;
+            border-radius: 30px;
+            background: #d8a7b1;
+            color: white;
+            font-size: 17px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 5px 15px rgba(216, 167, 177, 0.3);
+        }
+
+        .contact-bubble button:hover {
+            transform: translateY(-3px);
+            background: #c98d9d;
+            box-shadow: 0 8px 20px rgba(216, 167, 177, 0.5);
+        }
+
+        /* ================= FOOTER ================= */
+        .footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: white;
+            font-size: 14px;
+            letter-spacing: 1px;
+            opacity: 0.9;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="social-container">
+        <a href="https://facebook.com" target="_blank"><i class="fab fa-facebook"></i></a>
+        <a href="https://instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
+        <a href="https://youtube.com" target="_blank"><i class="fab fa-youtube"></i></a>
+        <a href="https://tiktok.com" target="_blank"><i class="fab fa-tiktok"></i></a>
+	<a href="https://open.spotify.com/user/31t4ihwdf5digkcudydpfuzw5hz4?si=44af93849e814387" target="_blank"><i class="fab fa-spotify"></i></a>
+        <a href="https://kedah.uitm.edu.my" target="_blank"><i class="fas fa-school"></i></a>
+    </div>
+
+    <center style="margin-top: 60px;">
+        <img src="mairaContact.png" style="max-width: 600px; width: 90%;">
+    </center>
+
+    <div class="navbar">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="education.html">Education</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="contact.html">Contact</a>
+    </div>
+
+    <section class="contact-section" id="contact">
+        <div class="contact-bubble">
+            <h2>Contact Me</h2>
+            <form id="contactForm">
+                <input type="text" id="name" placeholder="Your Name" required>
+                <input type="email" id="email" placeholder="Your Email" required>
+                <textarea id="message" rows="5" placeholder="Write your message..." required></textarea>
+                <button type="submit">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <footer class="footer">
+       © 2026 Portfolio Nur Humaira | IML470 Individual Project <br>
+        <small style="opacity: 0.7;">Made with patience & friends guidance.</small>
+    </footer>
+
+    <script>
+        
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you, Humaira! Your message has been sent (simulated).');
+            this.reset();
+        });
+    </script>
+
+</body>
+</html>

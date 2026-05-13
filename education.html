@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Education - Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+
+ <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+
+    body {
+        background-image: url("back.jpg");
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+        color: white;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+    }
+
+    /* ================= BURGER ICON (PENYELAMAT) ================= */
+    .burger-container {
+        position: fixed;
+        top: 25px;
+        left: 25px;
+        width: 55px;
+        height: 55px;
+        background: rgba(255, 255, 255, 0.2);
+        backdrop-filter: blur(10px);
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        cursor: pointer;
+        z-index: 4000; /* Pastikan atas pada segala benda */
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        transition: 0.3s;
+    }
+
+    .burger-container:hover {
+        background: rgba(255, 255, 255, 0.4);
+        transform: scale(1.1);
+    }
+
+    .burger-container i {
+        font-size: 24px;
+        color: white;
+    }
+
+    /* ================= SOCIAL MEDIA ================= */
+    .social-container {
+        position: absolute;
+        top: 25px;
+        right: 30px;
+        display: flex;
+        gap: 20px;
+        z-index: 2000;
+    }
+
+    .social-container a { color: white; font-size: 22px; transition: 0.3s; }
+    .social-container a:hover { color: #d8a7b1; transform: translateY(-3px); }
+
+    /* ================= NAVBAR ================= */
+    .navbar {
+        width: 70%;
+        margin: 30px auto;
+        padding: 18px 25px;
+        border-radius: 30px;
+        background: rgba(255, 255, 255, 0.15);
+        backdrop-filter: blur(15px);
+        text-align: center;
+        position: sticky;
+        top: 20px;
+        z-index: 1000;
+    }
+    .navbar a { text-decoration: none; color: #7c5c61; margin: 0 20px; font-size: 18px; font-weight: 500; transition: 0.3s; }
+
+    /* ================= SIDEBAR (YANG DAH IMPROVE) ================= */
+    .sidebar {
+        height: 100%;
+        width: 0;
+        position: fixed;
+        z-index: 5000;
+        top: 0;
+        left: 0;
+        background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(216, 167, 177, 0.8));
+        backdrop-filter: blur(20px);
+        overflow-x: hidden;
+        transition: 0.5s cubic-bezier(0.77, 0, 0.175, 1);
+        padding-top: 60px;
+        box-shadow: 10px 0 30px rgba(0,0,0,0.2);
+    }
+
+    .sidebar-inner { padding: 0 30px 60px 30px; width: 350px; }
+
+    /* WARNA TEAL BLUE UNTUK HEADER */
+    .sidebar-section h3 {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 32px;
+        font-weight: 700;
+        color: #004d4d; /* DARK TEAL */
+        margin-bottom: 15px;
+        border-bottom: 2px solid #d8a7b1;
+        display: inline-block;
+    }
+
+    .sidebar-section p {
+        font-size: 14px;
+        color: #333;
+        background: rgba(255, 255, 255, 0.5);
+        padding: 10px;
+        border-radius: 12px;
+        margin-bottom: 8px;
+        display: flex;
+        align-items: center;
+        transition: 0.3s;
+    }
+    
+    .sidebar-section p:hover { transform: translateX(5px); background: white; }
+
+    .sidebar-section i { color: #004d4d; margin-right: 10px; }
+
+    .sub-achieve strong {
+        color: #004d4d;
+        display: block;
+        margin-top: 15px;
+        text-transform: uppercase;
+        font-size: 13px;
+        letter-spacing: 1px;
+    }
+
+    .sidebar .closebtn { position: absolute; top: 20px; right: 25px; font-size: 35px; color: #7c5c61; text-decoration: none; }
+
+    /* ================= EDUCATION CARDS ================= */
+    .content-wrapper { flex: 1; padding: 50px 10%; }
+    .edu-title { font-family: 'Cormorant Garamond', serif; font-size: 55px; text-align: center; margin-bottom: 40px; }
+    .edu-container { max-width: 800px; margin: 0 auto; display: flex; flex-direction: column; gap: 15px; }
+    .edu-item { background: rgba(255, 255, 255, 0.2); backdrop-filter: blur(15px); border-radius: 25px; border: 1px solid rgba(255, 255, 255, 0.3); overflow: hidden; }
+    .edu-header { padding: 20px 30px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+    .header-main { display: flex; align-items: center; gap: 20px; }
+    .header-logo { width: 45px; height: 45px; background: white; border-radius: 12px; object-fit: contain; }
+    .edu-header h3 { font-family: 'Cormorant Garamond', serif; font-size: 28px; color: #7c5c61; }
+    .edu-content { max-height: 0; overflow: hidden; transition: max-height 0.5s ease-in-out; background: rgba(255, 255, 255, 0.1); }
+    .edu-item.active .edu-content { max-height: 500px; }
+    .school-info { color: #5f4b4f; padding: 25px; }
+    .footer { text-align: center; padding: 40px; color: white; }
+</style>
+</head>
+<body>
+
+	<div id="mySidebar" class="sidebar">
+    <a href="javascript:void(0)" class="closebtn" onclick="closeNav()">&times;</a>
+    
+  
+        <hr class="sidebar-divider">
+
+        <div class="sidebar-section">
+            <h3>Skills</h3>
+            <p><i class="fas fa-check-circle"></i> Microsoft Word (Intermediate)</p>
+            <p><i class="fas fa-check-circle"></i> Library Management (Ongoing until 2028)</p>
+            <p><i class="fas fa-check-circle"></i> Graphic Design (Canva)</p>
+            <p><i class="fas fa-check-circle"></i> Online Database: Searching Techniques</p>
+            <p><i class="fas fa-check-circle"></i> Mendeley: Effective Citation Management</p>
+            <p><i class="fas fa-check-circle"></i> Information Literacy Skill (More upcoming)</p>
+        </div>
+
+        <div class="sidebar-section">
+            <h3>Achievements</h3>
+            
+            <div class="sub-achieve">
+                <strong>SK Level:</strong>
+                <p>• 2nd Runner Up - Women's High Jump (Under 12)</p>
+                <p>• School Representative - 4x100m Relay (Under 12) at SMK Nasiruddin Shah</p>
+            </div>
+
+            <div class="sub-achieve">
+                <strong>SMK (SPM) Level:</strong>
+                <p>• Active Member - Girl Guides (Pandu Puteri)</p>
+                <p>• Committee Member - Arabic Language Club (Form 5)</p>
+                <p>• Active Member - Volleyball Team</p>
+                <p>• Spelling Bee Participant (School Level)</p>
+                <p>• Cross Country Participant (School Level)</p>
+                <p>• Beaver Computational Thinking Competition (National Level)</p>
+                <p>• ASEAN History Quiz (International Level)</p>
+            </div>
+
+            <div class="sub-achieve">
+                <strong>SMK (STPM) Level:</strong>
+                <p>• Ihya Ramadan Quiz (State Level</p>
+                <p>• Netball Player (School Level)</p>
+                <p>• Class Beautification Committee (Form 6)</p>
+                <p>• Active Member - Rovers Scout (Pengakap Kelana)</p>
+            </div>
+
+            <div class="sub-achieve">
+                <strong>Degree Level:</strong>
+                <p>• Enrolled in Bachelor of Library Science (BLibS), 2026</p>
+                <p>• Committee Member (AJK) - Multimedia Department</p>
+		<p>• Volunteer of Minggu Biblioterapi Perpustakaan Sultan Badlishah</p>
+
+            </div>
+        </div>
+
+        <div class="sidebar-section">
+            <h3>Licenses</h3>
+            <p><i class="fas fa-car"></i> Driving License: Class D (Private Car)</p>
+        </div>
+    </div>
+</div>
+
+<div class="burger-container" onclick="openNav()">
+    <i class="fas fa-bars"></i>
+</div>
+
+    <div class="social-container">
+        <a href="https://facebook.com" target="_blank"><i class="fab fa-facebook"></i></a>
+        <a href="https://instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
+        <a href="https://youtube.com" target="_blank"><i class="fab fa-youtube"></i></a>
+        <a href="https://tiktok.com" target="_blank"><i class="fab fa-tiktok"></i></a>
+	<a href="https://open.spotify.com/user/31t4ihwdf5digkcudydpfuzw5hz4?si=44af93849e814387" target="_blank"><i class="fab fa-spotify"></i></a>
+        <a href="https://kedah.uitm.edu.my" target="_blank"><i class="fas fa-school"></i></a>
+    </div>
+
+    <center style="margin-top: 60px;">
+        <img src="mairaEdu.png" style="max-width: 600px; width: 90%;">
+    </center>
+
+    <div class="navbar">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="education.html">Education</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="contact.html">Contact</a>
+    </div>
+
+    <div class="content-wrapper">
+        <h1 class="edu-title">My Academic Journey</h1>
+
+        <div class="edu-container">
+        <div class="edu-item">
+            <div class="edu-header">
+                <div class="header-main">
+                    <img src="skk.jpg" class="header-logo" alt="SK">
+                    <h3>Primary School</h3>
+                </div>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="edu-content">
+                <div class="edu-inner">
+                    <div class="school-info">
+                        <h4>SK [Sekolah Kebangsaan Keruak]</h4>
+                        <p><i class="fas fa-calendar-alt" style="color: #d8a7b1; width: 20px;"></i> <strong>Years:</strong> 2011 - 2016</p>
+                        <p><i class="fas fa-star" style="color: #d8a7b1; width: 20px;"></i> Successfully completed UPSR and built my basic foundation.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="edu-item">
+            <div class="edu-header">
+                <div class="header-main">
+                    <img src="logoSMKAWA.png" class="header-logo" alt="SMK">
+                    <h3>High School</h3>
+                </div>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="edu-content">
+                <div class="edu-inner">
+                    <div class="school-info">
+                        <h4>SMKA [SMKA Wataniah, Alor Keladi]</h4>
+                        <p><i class="fas fa-calendar-alt" style="color: #d8a7b1; width: 20px;"></i> <strong>Years:</strong> 2017 - 2022</p>
+                        <p><i class="fas fa-certificate" style="color: #d8a7b1; width: 20px;"></i> Completed SPM examinations with great memories.</p>
+			<p><i class="fas fa-file-invoice" style="color: #d8a7b1; width: 20px;"></i> <strong>SPM Result:</strong> 4A, 4B, 1C</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="edu-item">
+            <div class="edu-header">
+                <div class="header-main">
+                    <img src="logoBP.jpg" class="header-logo" alt="STPM">
+                    <h3>STPM</h3>
+                </div>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="edu-content">
+                <div class="edu-inner">
+                    <div class="school-info">
+                        <h4>Pra-Universiti [SMK Bukit Payong, Besut]</h4>
+                        <p><i class="fas fa-calendar-alt" style="color: #d8a7b1; width: 20px;"></i> <strong>Years:</strong> 2023 - 2025</p>
+                        <p><i class="fas fa-book-open" style="color: #d8a7b1; width: 20px;"></i> Focused on pre-university studies (STPM) while creating good memories even all of us just be with each other for 18 months only.</p>
+			<p><i class="fas fa-graduation-cap" style="color: #d8a7b1; width: 20px;"></i> <strong>STPM CGPA:</strong> 3.59</p>
+<p><i class="fas fa-language" style="color: #d8a7b1; width: 20px;"></i> <strong>MUET:</strong> Band 3.5 (High Achiever-4 marks away to get 4.0)</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="edu-item">
+            <div class="edu-header">
+                <div class="header-main">
+                    <img src="uitm.webp" class="header-logo" alt="UiTM">
+                    <h3>Degree</h3>
+                </div>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="edu-content">
+                <div class="edu-inner">
+                    <div class="school-info">
+                        <h4>Universiti Teknologi MARA (UiTM)</h4>
+                        <p><i class="fas fa-graduation-cap" style="color: #d8a7b1; width: 20px;"></i> <strong>Program:</strong> Bachelor of Information Science (Honours) Library Management</p>
+                        <p><i class="fas fa-clock" style="color: #d8a7b1; width: 20px;"></i> <strong>Duration:</strong> 2025 - Present (Ongoing)</p>
+                        <p><i class="fas fa-map-marker-alt" style="color: #d8a7b1; width: 20px;"></i> UiTM Cawangan Kedah, Kampus Merbok</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+       © 2026 Portfolio Nur Humaira | IML470 Individual Project <br>
+        <small style="opacity: 0.7;">Made with patience & friends guidance.</small>
+    </footer>
+
+    <script>
+        
+        const eduItems = document.querySelectorAll('.edu-item');
+
+        eduItems.forEach(item => {
+            const header = item.querySelector('.edu-header');
+            header.addEventListener('click', () => {
+                
+                eduItems.forEach(otherItem => {
+                    if (otherItem !== item) {
+                        otherItem.classList.remove('active');
+                    }
+                });
+                
+                item.classList.toggle('active');
+            });
+        });
+    </script>
+
+<script>
+    function openNav() {
+        document.getElementById("mySidebar").style.width = "350px";
+    }
+
+    function closeNav() {
+        document.getElementById("mySidebar").style.width = "0";
+    }
+</script>
+</body>
+</html>
